@@ -1,0 +1,74 @@
+﻿@model List<Empleado>
+
+@{
+    ViewData["Title"] = "EmpleadosOficios";
+}
+@{
+    List<string> oficios = ViewData["OFICIOS"] as List<string>;
+}
+<form method="post">
+
+    <label>Seleccione oficios</label>
+    <select name="oficio" multiple>
+        @foreach (var oficio in oficios)
+        {
+            <option value="@oficio">@oficio</option>
+        }
+    </select>
+    <label>Incremento</label>
+    <input type="number" name="incremento" />
+    <button type="submit" value="SHOW" name="accion">Mostrar empleados</button>
+    <button type="submit" value="UPDATE" name="accion">INCREMENTAR salarios</button>
+</form>
+
+<h1>EmpleadosOficios</h1>
+
+@if(Model!=null){
+<table class="table">
+    <thead>
+            <tr>
+                <th>
+                    IdEmpleado
+                </th>
+                <th>
+                    Apellido
+                </th>
+                <th>
+                    Oficio
+                </th>
+                <th>
+                    Salario
+                </th>
+                <th>
+                    IdDepartamento
+                </th>
+                <th></th>
+            </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdEmpleado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Apellido)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Oficio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Salario)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdDepartamento)
+            </td>
+            <td>
+                
+               
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+}
